@@ -1,0 +1,36 @@
+import { LayoutDashboard, GraduationCap, FolderOpen, CalendarRange, School, Target, ClipboardCheck, RefreshCcw,
+  Sigma, CalendarDays, CalendarClock, BellRing, Bot, Flame, BarChart3, Settings } from "lucide-react";
+
+export type NavItem = { slug: string; href: string; label: string; icon: typeof Settings; phase: number; built: boolean; blurb: string };
+
+export const NAV: NavItem[] = [
+  { slug: "dashboard", href: "/dashboard", label: "Home Dashboard", icon: LayoutDashboard, phase: 1, built: true, blurb: "" },
+  { slug: "exams", href: "/exams", label: "My Examinations", icon: GraduationCap, phase: 1, built: true, blurb: "" },
+  { slug: "materials", href: "/materials", label: "Study Materials", icon: FolderOpen, phase: 2, built: true,
+    blurb: "Upload PDFs, DOCX, PPTX, XLSX, images and scans. NOVA extracts text (with OCR), builds a topic hierarchy and keeps page references." },
+  { slug: "planner", href: "/planner", label: "Study Planner", icon: CalendarRange, phase: 5, built: true,
+    blurb: "A day-by-day plan from your exam date, weekly availability and approved topic priorities, recalculated when you miss a day." },
+  { slug: "classroom", href: "/classroom", label: "Learning Classroom", icon: School, phase: 3, built: true,
+    blurb: "The adaptive tutor: concept, one solved example, five guided questions, a timed five-question test, formula saving and mastery check." },
+  { slug: "practice", href: "/practice", label: "Practice Zone", icon: Target, phase: 4, built: true,
+    blurb: "Topic, chapter and subject tests with cumulative questions drawn from earlier topics." },
+  { slug: "mocks", href: "/mocks", label: "Mock Examinations", icon: ClipboardCheck, phase: 4, built: true,
+    blurb: "Full exam simulation with timer, question palette, mark-for-review and negative marking." },
+  { slug: "revision", href: "/revision", label: "Revision Centre", icon: RefreshCcw, phase: 5, built: true,
+    blurb: "Spaced repetition on days 1, 4, 7, 14 and 30, adjusted by your actual accuracy." },
+  { slug: "formulas", href: "/formulas", label: "Formula & Tricks Library", icon: Sigma, phase: 3, built: true,
+    blurb: "Formulas, shortcuts and the 147 Rules & Tricks collection, searchable with revision mode." },
+  { slug: "calendar", href: "/calendar", label: "Monthly Calendar", icon: CalendarDays, phase: 5, built: true,
+    blurb: "Colour-coded study, revision, mock-test and reminder events for each date." },
+  { slug: "yearly-calendar", href: "/yearly-calendar", label: "Yearly Calendar", icon: CalendarClock, phase: 5, built: true,
+    blurb: "All 12 months with milestones and an annual productivity heatmap." },
+  { slug: "reminders", href: "/reminders", label: "Smart Reminders", icon: BellRing, phase: 5, built: true,
+    blurb: "One-time and recurring reminders that appear on the calendars, with snooze and browser push." },
+  { slug: "assistant", href: "/assistant", label: "AI Assistant", icon: Bot, phase: 3, built: true,
+    blurb: "Ask doubts, get step-by-step solutions and practice questions, using your own study material as reference." },
+  { slug: "habits", href: "/habits", label: "Habit Tracker", icon: Flame, phase: 5, built: true,
+    blurb: "Study hours, streaks, heatmap and productivity charts." },
+  { slug: "analytics", href: "/analytics", label: "Performance Analytics", icon: BarChart3, phase: 6, built: true,
+    blurb: "Subject and topic analysis, weak-topic detection and weekly reports, all computed from your real activity." },
+  { slug: "settings", href: "/settings", label: "Settings", icon: Settings, phase: 1, built: true, blurb: "" },
+];
