@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) { return request.auth != null && request.auth.uid == uid; }
+
+    match /users/{uid} {
+      allow read, write: if owner(uid);
+
+      match /exams/{examId} {
+        allow read, delete: if owner(uid);
+        allow create, update: if owner(uid)
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 120
+          && request.resource.data.subjects is list && request.resource.data.subjects.size() <= 60;
+      }
+      // Everything else under the user (sessions, notifications, tasks, ...) is private to that user.
+      match /{collection}/{doc=**} { allow read, write: if owner(uid); }
+    }
+  }
+}
